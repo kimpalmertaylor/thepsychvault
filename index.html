@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Psych Vault | A-Level Revision Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+    <style>
+        /* --- Cartoon Theme Variables --- */
+        :root {
+            --bg-page: #f0fdfa;         /* Soft, inviting light teal background */
+            --border-color: #1c1917;    /* Thick, bold dark slate outline */
+            --text-main: #1c1917;
+            --text-muted: #4b5563;
+            
+            /* Vibrant Cartoon Accents (Matching your icons) */
+            --teal: #06b6d4;
+            --purple: #8b5cf6;
+            --pink: #ec4899;
+            --yellow: #facc15;
+            --emerald: #10b981;
+            --indigo: #6366f1;
+        }
+
+        /* --- Global Resets & Blueprint Style --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            line-height: 1.5;
+            /* Light dotted pattern to feel like a high-end study journal */
+            background-image: radial-gradient(#cbd5e1 2px, transparent 2px);
+            background-size: 24px 24px;
+        }
+
+        /* --- Header / Hero Section --- */
+        header {
+            text-align: center;
+            padding: 4.5rem 1.5rem 3rem 1.5rem;
+            position: relative;
+        }
+
+        .header-title-container {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Highly Realistic SVG Vault Lock Styling */
+        .vault-lock-svg {
+            width: 75px;
+            height: 75px;
+            filter: drop-shadow(5px 5px 0px var(--border-color));
+            animation: slow-spin 25s linear infinite;
+        }
+
+        header h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            /* Text stroke to match the cartoon illustration style */
+            -webkit-text-stroke: 2px var(--border-color);
+            color: #ffffff;
+            text-shadow: 5px 5px 0px var(--border-color);
+        }
+
+        header p {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* --- Container --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem 6rem 1.5rem;
+        }
+
+        /* --- Grid Layouts --- */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .grid-1 {
+            display: grid;
+            grid-template-columns: 1fr;
+            margin-bottom: 2.5rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        /* --- Bold Cartoon Card Styling --- */
+        .card {
+            background-color: #ffffff;
+            border: 4px solid var(--border-color);
+            border-radius: 24px;
+            padding: 2.5rem 2rem;
+            text-decoration: none;
+            color: var(--text-main);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            
+            /* Flat, hard shadow typical of high-end comic/game styling */
+            box-shadow: 8px 8px 0px var(--border-color);
+            transition: all 0.2s ease-in-out;
+        }
+
+        /* Hover: Cards "press down" like an actual button when clicked */
+        .card:hover {
+            transform: translate(4px, 4px);
+            box-shadow: 4px 4px 0px var(--border-color);
+        }
+
+        /* --- Giant Number Badges (Papers 1, 2, 3) --- */
+        .paper-number {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 75px;
+            height: 75px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: white;
+            border: 4px solid var(--border-color);
+            border-radius: 20px;
+            margin-bottom: 1.5rem;
+            box-shadow: 4px 4px 0px var(--border-color);
+            transform: rotate(-5deg); /* Playful cartoon tilt */
+        }
+
+        /* --- Mini Badges (For non-paper cards) --- */
+        .card-tag {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 6px 14px;
+            border-radius: 12px;
+            border: 3px solid var(--border-color);
+            margin-bottom: 1.5rem;
+            box-shadow: 2px 2px 0px var(--border-color);
+        }
+
+        .card h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 0.8rem;
+            line-height: 1.2;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 2rem;
+            flex-grow: 1;
+        }
+
+        /* --- Slick Arrow Action Button --- */
+        .btn {
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 18px;
+            background-color: white;
+            border: 3px solid var(--border-color);
+            border-radius: 12px;
+            box-shadow: 3px 3px 0px var(--border-color);
+            transition: all 0.1s ease;
+        }
+
+        .card:hover .btn {
+            background-color: var(--card-accent);
+            color: white;
+        }
+
+        /* --- Specific Theme Coloring for Cards --- */
+        .paper-1 { --card-accent: var(--teal); }
+        .paper-1 .paper-number { background: linear-gradient(135deg, var(--teal), #22d3ee); }
+        .paper-1 h2 { color: var(--teal); }
+
+        .paper-2 { --card-accent: var(--purple); }
+        .paper-2 .paper-number { background: linear-gradient(135deg, var(--purple), #a78bfa); }
+        .paper-2 h2 { color: var(--purple); }
+
+        .paper-3 { --card-accent: var(--pink); }
+        .paper-3 .paper-number { background: linear-gradient(135deg, var(--pink), #f472b6); }
+        .paper-3 h2 { color: var(--pink); }
+
+        .technique { --card-accent: var(--yellow); }
+        .technique .card-tag { background-color: var(--yellow); }
+        .technique h2 { color: #d97706; } /* Darker amber for readability */
+        .technique p { max-width: 800px; }
+
+        .shop { --card-accent: var(--emerald); }
+        .shop .card-tag { background-color: var(--emerald); color: white; }
+        .shop h2 { color: var(--emerald); }
+
+        .teacher { --card-accent: var(--indigo); }
+        .teacher .card-tag { background-color: var(--indigo); color: white; }
+        .teacher h2 { color: var(--indigo); }
+
+        /* --- Placeholder Card Styles --- */
+        .placeholder-card {
+            border-style: dashed;
+            background-color: rgba(255, 255, 255, 0.5);
+            opacity: 0.85;
+            --card-accent: var(--text-muted);
+        }
+        .placeholder-card .card-tag {
+            background-color: #cbd5e1;
+            color: var(--text-main);
+        }
+        .placeholder-card h2 {
+            color: var(--text-muted);
+        }
+        .placeholder-card:hover {
+            opacity: 1;
+        }
+
+        /* --- Animations --- */
+        @keyframes slow-spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* --- Responsive Tweaks --- */
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.6rem; }
+            .header-title-container { flex-direction: column; gap: 0.5rem; }
+            .grid-2 { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-title-container">
+            <svg class="vault-lock-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <radialGradient id="heavy-metal" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#f8fafc"/>
+                        <stop offset="45%" stop-color="#cbd5e1"/>
+                        <stop offset="80%" stop-color="#64748b"/>
+                        <stop offset="100%" stop-color="#334155"/>
+                    </radialGradient>
+                    <radialGradient id="dial-brushed" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#ffffff"/>
+                        <stop offset="70%" stop-color="#94a3b8"/>
+                        <stop offset="100%" stop-color="#475569"/>
+                    </radialGradient>
+                    <linearGradient id="handle-metallic" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#cbd5e1"/>
+                        <stop offset="50%" stop-color="#64748b"/>
+                        <stop offset="100%" stop-color="#1e293b"/>
+                    </linearGradient>
+                </defs>
+                
+                <circle cx="50" cy="50" r="44" fill="url(#heavy-metal)" stroke="#1c1917" stroke-width="4"/>
+                
+                <circle cx="50" cy="50" r="32" fill="url(#dial-brushed)" stroke="#1c1917" stroke-width="3"/>
+                
+                <line x1="50" y1="20" x2="50" y2="25" stroke="#1c1917" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="80" y1="50" x2="75" y2="50" stroke="#1c1917" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="50" y1="80" x2="50" y2="75" stroke="#1c1917" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="20" y1="50" x2="25" y2="50" stroke="#1c1917" stroke-width="2.5" stroke-linecap="round"/>
+                
+                <line x1="29" y1="29" x2="33" y2="33" stroke="#1c1917" stroke-width="1.5"/>
+                <line x1="71" y1="29" x2="67" y2="33" stroke="#1c1917" stroke-width="1.5"/>
+                <line x1="29" y1="71" x2="33" y2="67" stroke="#1c1917" stroke-width="1.5"/>
+                <line x1="71" y1="71" x2="67" y2="67" stroke="#1c1917" stroke-width="1.5"/>
+                
+                <circle cx="50" cy="50" r="16" fill="url(#handle-metallic)" stroke="#1c1917" stroke-width="3"/>
+                <line x1="50" y1="36" x2="50" y2="44" stroke="#1c1917" stroke-width="3.5" stroke-linecap="round"/>
+                <circle cx="50" cy="50" r="4.5" fill="#1c1917" />
+            </svg>
+            <h1>The Psych Vault</h1>
+        </div>
+        <p>Unlock your psychology potential. Access resources, tackle past topics, and master your exams.</p>
+    </header>
+
+    <main class="container">
+        
+        <div class="grid-3">
+            <a href="#paper1" class="card paper-1">
+                <div class="paper-number">1</div>
+                <h2>Paper 1</h2>
+                <p>Social Influence, Memory, Attachment, and Psychopathology. Ready to unlock the foundational concepts?</p>
+                <span class="btn">Unlock Revision &rarr;</span>
+            </a>
+
+            <a href="#paper2" class="card paper-2">
+                <div class="paper-number">2</div>
+                <h2>Paper 2</h2>
+                <p>Biopsychology, Approaches, and Research Methods. Dive deep into biological processes and scientific methods.</p>
+                <span class="btn">Unlock Revision &rarr;</span>
+            </a>
+
+            <a href="#paper3" class="card paper-3">
+                <div class="paper-number">3</div>
+                <h2>Paper 3</h2>
+                <p>Issues, Debates, and Option Topics. Master the complex debates and specialized options with structured revision.</p>
+                <span class="btn">Unlock Revision &rarr;</span>
+            </a>
+        </div>
+
+        <div class="grid-1">
+            <a href="#technique" class="card technique">
+                <span class="card-tag">Exam Mastery</span>
+                <h2>Exam Technique Vault</h2>
+                <p>Knowing the theories is only half the battle. Discover the templates to structure flawless 16-marker responses, form sharp AO3 evaluation points, and manage your exam clock perfectly.</p>
+                <span class="btn">Unlock Strategies &rarr;</span>
+            </a>
+        </div>
+
+        <div class="grid-2">
+            <a href="#shop" class="card shop">
+                <span class="card-tag">Revision Gear</span>
+                <h2>The Study Shop</h2>
+                <p>Access high-quality revision booklets, visual layout posters, and specialized flashcards built to make A-Level study easier.</p>
+                <span class="btn">Explore Shop &rarr;</span>
+            </a>
+
+            <a href="#teachers" class="card teacher">
+                <span class="card-tag">Teacher Zone</span>
+                <h2>Teacher Resource Zone</h2>
+                <p>Equip your classroom with premium resources. Download structured PowerPoints, worksheets, and active learning guides designed directly for the exam specs.</p>
+                <span class="btn">Unlock Resources &rarr;</span>
+            </a>
+        </div>
+
+        <div class="grid-1">
+            <div class="card placeholder-card">
+                <span class="card-tag">New Section Loading</span>
+                <h2>Coming Soon...</h2>
+                <p>Use this placeholder box to link your next revision game, store extra resources, or post updates. To add content later, simply replace this text and anchor link inside the HTML code.</p>
+                <span class="btn">Future Link &rarr;</span>
+            </div>
+        </div>
+
+    </main>
+
+</body>
+</html>
